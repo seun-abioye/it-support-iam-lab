@@ -1,10 +1,10 @@
 # IT Support & Identity Lab — Seun Abioye
 
-Hands-on labs and notes covering the day-to-day work of an IT service desk and the identity and access basics behind it. Built in my own test environment after finishing an MSc in Project Management (Distinction) at Robert Gordon University.
+Hands-on labs and notes covering the day-to-day work of an IT service desk and the identity and access basics behind it. Built in my own test environment after finishing an MSc in Project Management at Robert Gordon University.
 
 **Background:** Service Desk Analyst at Computershare (ServiceNow, Active Directory, MFA resets, joiners/movers/leavers, Citrix, VPN, Microsoft 365), Online Fraud Operations at Lloyds Banking Group, and an MSc in IT with Cyber Security.
 
-**Long-term goal:** Identity and Access Management.
+**Long-term goal:** Identity and Access Management and Cloud Security.
 
 [LinkedIn](https://www.linkedin.com/in/oluwaseun-abioye/)
 
