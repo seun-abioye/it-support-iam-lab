@@ -19,7 +19,7 @@ All labs run in my own Microsoft Entra ID test tenant (no real users or company 
 | 01 | [Build a test tenant and prove least privilege](labs/01-tenant-setup.md) | Entra admin center, admin roles (RBAC), break-glass account, security defaults, PowerShell role audit | ✅ Done |
 | 02 | [Joiner / mover / leaver](labs/02-joiner-mover-leaver.md) | User lifecycle, security groups, permission creep, secure offboarding, sign-in logs, PowerShell automation | ✅ Done |
 | 03 | [Password and MFA resets, self-service password reset](labs/03-password-mfa-reset.md) | Identity verification, group-based licensing, SSPR pilot, audit logs | ✅ Done |
-| 04 | [Groups and least-privilege access](labs/04-groups-access.md) | Security vs Microsoft 365 groups, RBAC, Helpdesk Administrator role | ⬜ To do |
+| 04 | [Dynamic groups and the Helpdesk Administrator role](labs/04-groups-access.md) | Dynamic groups (automatic movers), least-privilege service desk role, RBAC testing | ✅ Done |
 | 05 | [Conditional Access: require MFA](labs/05-conditional-access.md) | Report-only mode, What If testing, break-glass exclusion | ✅ Done |
 | 06 | [On-prem Active Directory with PowerShell](labs/06-onprem-ad-powershell.md) *(optional)* | Lockouts, unlocks, resets, groups in AD DS | ⬜ To do |
 | 07 | [Enterprise app SSO, assignment and consent](labs/07-enterprise-app-sso.md) | SAML SSO, app assignment, app registrations, consent settings | ⬜ To do |
