@@ -8,21 +8,56 @@ Governance answers "who has access, should they still have it, and who approved 
 
 ## What you need
 - **Entra ID P2** (or the P2 / Entra ID Governance trial)
-- Test users from earlier labs; `helpdesk.test` from lab 04
+- Test users from earlier labs; Priya Shah (Helpdesk Administrator) from Lab 04
 
-## Part A: Privileged Identity Management (PIM)
-1. *Identity Governance → Privileged Identity Management → Microsoft Entra roles → Roles → **User Administrator***
-2. *Role settings → Edit*:
-   - Activation maximum duration: **2 hours**
-   - On activation require: **Azure MFA**, **justification**, **ticket information**
-   - **Require approval to activate**, approver: your admin account
-3. *Assignments → Add assignments →* `helpdesk.test`, type **Eligible**, end date in 1 month
-4. Sign in as helpdesk.test → *PIM → My roles → Activate* User Administrator, enter a justification and a fake ticket number
-5. Approve the request as admin (*PIM → Approve requests*)
-6. As helpdesk.test, create a user (works now), then wait for expiry or deactivate
-7. *PIM → Resource audit / My audit* shows the full history
+## Part A: Privileged Identity Management (PIM) ✅ Done
 
-## Part B: Access review
+**Scenario:** Priya (service desk, Helpdesk Administrator from [Lab 04](04-groups-access.md)) sometimes needs to create accounts. Instead of giving her **User Administrator** permanently, she is made **eligible** for it and must ask each time.
+
+**Why:** a permanent admin role means a stolen account gets admin rights immediately, at any time of day. With PIM nobody holds standing admin rights: access is switched on only when needed, approved by a second person, time-limited and logged.
+
+### Step 1: Role settings for User Administrator
+*PIM → Microsoft Entra roles → Roles → User Administrator → Settings → Edit*:
+- Activation maximum duration: **2 hours** (a stolen account only gets a short window)
+- On activation require: **Azure MFA**
+- Require **justification** and **ticket information** (every admin session ties back to a ticket)
+- **Require approval to activate**, approver: the tenant owner (one stolen account can't grant itself admin rights)
+
+![User Administrator PIM role settings](images/08-pim-role-settings.png)
+
+### Step 2: Make Priya eligible, not active
+*Assignments → Add assignments → Priya Shah*, type **Eligible**, ending after one month.
+
+![Priya eligible for User Administrator](images/08-pim-eligible.png)
+
+**Before activation**, Priya's *Create new user* option was still greyed out: being eligible gives no rights at all.
+
+![Before activation: Create new user greyed out](images/08-before-activation.png)
+
+### Step 3: Priya activates, the owner approves
+As Priya: *PIM → My roles → User Administrator → Activate*, reason *"Create account for new starter"*, ticket **INC0012345**. The request went to **Pending approval**.
+
+![Activation request pending approval](images/08-pim-pending.png)
+
+As the tenant owner: *PIM → Approve requests* → approved with a justification referencing the ticket.
+
+![Approving Priya's request](images/08-pim-approve.png)
+
+### Step 4: Access works, and it's audited
+After signing in again, Priya could open **Create new user**.
+
+![After approval: Create new user available](images/08-after-activation.png)
+
+The PIM audit log recorded *"Add member to role request approved (PIM activation)"*, status **success**, reason **"Regarding INC0012345"**.
+
+![PIM audit log entry for the approved activation](images/08-pim-audit.png)
+
+| Stage | Create new user |
+|---|---|
+| Eligible only | ❌ Greyed out |
+| After request + approval | ✅ Available |
+
+## Part B: Access review *(to do)*
 1. *Identity Governance → Access reviews → New access review*
 2. Review type: **Teams + Groups** → `SG-Sales`
 3. Reviewers: **Group owner(s)** (or yourself), fallback reviewer: your admin
@@ -32,7 +67,7 @@ Governance answers "who has access, should they still have it, and who approved 
 7. As the reviewer, go to [myaccess.microsoft.com](https://myaccess.microsoft.com) → Access reviews → **Approve** one member, **Deny** another
 8. After the review ends (or *Stop* it early), check that the denied user was removed from `SG-Sales`
 
-## Part C: Entitlement management access package
+## Part C: Entitlement management access package *(to do)*
 1. *Identity Governance → Entitlement management → Catalogs → New catalog* `Sales resources`; add `SG-Sales` and the Lab 07 app as resources
 2. *Access packages → New access package* `Sales starter pack`:
    - Resources: `SG-Sales` (Member), the app
@@ -43,19 +78,15 @@ Governance answers "who has access, should they still have it, and who approved 
 4. Approve as admin, then confirm jamie.test is now in `SG-Sales` and assigned to the app
 
 ## How I verified it
-- [ ] helpdesk.test couldn't create users until the role was activated and approved
-- [ ] PIM audit shows the activation, justification and approver
+- [x] Priya couldn't create users until the role was activated and approved
+- [x] PIM audit shows the approved activation with the ticket reference
 - [ ] Access review removed the denied user automatically
 - [ ] Access package request → approval → group + app access granted, with an end date
 
-## Screenshots
-- `images/08-pim-role-settings.png`
-- `images/08-pim-activation.png`
-- `images/08-access-review-results.png`
-- `images/08-access-package-policy.png`
-
 ## What I learned
-<!-- Your words -->
+- Eligible is not access: no rights until the role is activated.
+- Approval, MFA, a ticket and a time limit turn admin rights into a controlled, short-lived event.
+- The audit log answers who had admin rights, when, why and who approved it.
 
 ## Interview talking points
 - "With PIM nobody holds standing admin rights: they're eligible, activate for a couple of hours with MFA, a justification and approval, and it's all audited."

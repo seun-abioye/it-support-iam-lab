@@ -23,7 +23,7 @@ All labs run in my own Microsoft Entra ID test tenant (no real users or company 
 | 05 | [Conditional Access: require MFA](labs/05-conditional-access.md) | Report-only mode, What If testing, break-glass exclusion | ✅ Done |
 | 06 | [On-prem Active Directory with PowerShell](labs/06-onprem-ad-powershell.md) *(optional)* | Lockouts, unlocks, resets, groups in AD DS | ⬜ To do |
 | 07 | [Enterprise app SSO, assignment and consent](labs/07-enterprise-app-sso.md) | SAML SSO, app assignment, app registrations, consent settings | ⬜ To do |
-| 08 | [Identity governance](labs/08-identity-governance.md) | PIM, access reviews, entitlement management access packages | ⬜ To do |
+| 08 | [Identity governance](labs/08-identity-governance.md) | PIM, access reviews, entitlement management access packages | 🟡 Part A (PIM) done |
 
 ## Notes
 
